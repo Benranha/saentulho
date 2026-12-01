@@ -259,14 +259,15 @@ a:focus-visible, button:focus-visible {
     linear-gradient(178deg, var(--osso) 0%, var(--osso-fundo) 100%);
 }
 /* O herói é o texto mais a foto ao lado. A foto entra numa coluna com teto de
-   30rem porque o arquivo tem 500px de largura: exibida perto do tamanho dela,
-   fica nítida, em vez de esticada como no fundo das faixas. */
+   35rem (560px): o arquivo tem 1200px de largura, então mesmo numa tela de
+   densidade 2x ela é exibida abaixo do tamanho real e continua nítida, em vez
+   de esticada como no fundo das faixas. */
 .hero__grid {
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
-  gap: clamp(2rem, 5vw, 4.5rem);
+  grid-template-columns: minmax(27rem, 1fr) minmax(0, 35rem);
+  gap: clamp(2rem, 4vw, 3.5rem);
   align-items: center;
 }
 .hero__txt { position: relative; z-index: 2; max-width: min(100%, 44rem); }

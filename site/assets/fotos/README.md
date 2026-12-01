@@ -35,7 +35,7 @@ Então, ao contrário do que parece:
   parte de baixo da foto que aparece
 
 O herói é diferente: quadro 5:3, assunto no centro, exibido com no máximo uns
-500px de largura — 1200×720 já sobra.
+560px de largura — 1200×720 cobre até tela de densidade 2x.
 
 Em todas: JPG, qualidade ~78, até uns 200 KB.
 
