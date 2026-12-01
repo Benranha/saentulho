@@ -258,26 +258,33 @@ a:focus-visible, button:focus-visible {
     radial-gradient(90% 60% at 18% 0%, #FFFFFF 0%, transparent 62%),
     linear-gradient(178deg, var(--osso) 0%, var(--osso-fundo) 100%);
 }
-/* O herói é o texto mais a foto ao lado. A foto entra numa coluna com teto de
-   35rem (560px): o arquivo tem 1200px de largura, então mesmo numa tela de
-   densidade 2x ela é exibida abaixo do tamanho real e continua nítida, em vez
-   de esticada como no fundo das faixas. */
+/* O herói é o texto mais a foto, e a foto preenche o lado direito: a coluna
+   dela vai até a borda da tela, passando da margem do conteúdo. A margem
+   negativa é exatamente o que sobra entre o conteúdo e a borda — o gutter mais
+   metade do que a tela tem além de --largura.
+   O quadro é 3:2 e não mais alto porque a caçamba e o caminhão ocupam a foto
+   quase de ponta a ponta: num quadro mais em pé um dos dois seria cortado. O
+   arquivo tem 1200px de largura; numa tela comum isso cobre o quadro inteiro. */
 .hero__grid {
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: minmax(27rem, 1fr) minmax(0, 35rem);
+  grid-template-columns: minmax(27rem, 1fr) minmax(0, 1.45fr);
   gap: clamp(2rem, 4vw, 3.5rem);
   align-items: center;
 }
 .hero__txt { position: relative; z-index: 2; max-width: min(100%, 44rem); }
-.hero__foto { margin: 0; min-width: 0; will-change: transform; }
+.hero__foto {
+  margin: 0; min-width: 0; will-change: transform;
+  margin-right: calc(-1 * (var(--gutter) + max(0px, (100vw - var(--largura)) / 2)));
+}
 .hero__foto img {
   display: block;
   width: 100%; height: auto;
-  aspect-ratio: 5 / 3;
+  aspect-ratio: 3 / 2;
   object-fit: cover;
-  border-radius: var(--raio);
+  object-position: 25% 50%;
+  border-radius: var(--raio) 0 0 var(--raio);
   box-shadow: 0 1px 2px rgba(22, 29, 23, 0.14), 0 18px 40px rgba(22, 29, 23, 0.16);
 }
 .hero__foto figcaption {
@@ -286,11 +293,12 @@ a:focus-visible, button:focus-visible {
   letter-spacing: 0.02em;
   color: var(--tinta-suave);
 }
-/* Abaixo de 960px a foto desce para baixo do texto e ocupa a largura toda —
-   que, num telefone, é quase exatamente a largura do arquivo. */
+/* Abaixo de 960px a foto desce para baixo do texto, volta para dentro das
+   margens e para o quadro 5:3, inteira e com os quatro cantos arredondados. */
 @media (max-width: 960px) {
   .hero__grid { grid-template-columns: 1fr; gap: 2.25rem; }
-  .hero__foto { margin-top: 0.5rem; }
+  .hero__foto { margin-top: 0.5rem; margin-right: 0; }
+  .hero__foto img { aspect-ratio: 5 / 3; object-position: 50% 50%; border-radius: var(--raio); }
 }
 .hero h1 { max-width: 15ch; }
 .hero h1 span { color: var(--verde); display: block; }
