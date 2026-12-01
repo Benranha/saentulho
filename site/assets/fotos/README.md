@@ -5,7 +5,7 @@ enviou em setembro de 2026 — as originais estão em `docs/fotos-recebidas/`.
 
 | Arquivo | Onde | Como |
 |---|---|---|
-| `cacamba.jpg` | no herói, ao lado do texto | **conteúdo**: aparece inteira, sem véu, com legenda e texto alternativo |
+| `cacamba.jpg` | no herói, preenchendo o lado direito | **conteúdo**: aparece inteira, sem véu, com legenda e texto alternativo |
 | `faixa.jpg` | fundo da faixa "Como funciona" | **atmosfera**: atrás do véu escuro, e é a camada de parallax da faixa |
 | `contato.jpg` | fundo da faixa de contato | idem |
 
@@ -34,8 +34,10 @@ Então, ao contrário do que parece:
 - **nada importante no alto**: no telefone o véu deita, escuro em cima, e é a
   parte de baixo da foto que aparece
 
-O herói é diferente: quadro 5:3, assunto no centro, exibido com no máximo uns
-500px de largura — 1200×720 já sobra.
+O herói é diferente: a foto preenche o lado direito até a borda da tela, num
+quadro 3:2 (no telefone, 5:3 dentro das margens). O assunto precisa caber num
+recorte 3:2 do arquivo, e a largura conta: 1200px cobre uma tela comum, mas
+numa tela de densidade 2x o ideal seria 1600px ou mais.
 
 Em todas: JPG, qualidade ~78, até uns 200 KB.
 
