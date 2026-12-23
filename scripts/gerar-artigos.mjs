@@ -265,7 +265,8 @@ const RODAPE = `
         <b>Atendimento</b>
         <span>Manaus, Iranduba e Manacapuru · AM</span>
         <span>Pix, cartão de crédito e débito</span>
-        <span>Sábado: atendemos até as 16h</span>
+        <span>Segunda a sexta: 8h às 18h</span>
+        <span>Sábado e domingo: 8h às 16h</span>
       </div>
       <div class="pe__col">
         <b>Páginas</b>
